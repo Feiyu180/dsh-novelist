@@ -1,5 +1,28 @@
 # 更新记录
 
+## 1.13.1 — 2026-12-01
+
+### 改用 Apache License 2.0（原来是 MIT + 两处 Apache）
+
+1.13.0 发布时是**双协议**：仓库主体 MIT，`lib/hook.js` 的判定逻辑与 `lib/text.js` 的
+三处口径沿用上游 `dsh-novel-forge` 的 Apache 2.0。这在法理上没问题，但每次都得解释
+"哪部分归哪个协议"，而且 `LICENSE` 里加一段中文说明会让 GitHub 的许可证识别直接判成
+`Other / NOASSERTION`——等于没写。
+
+1.13.1 起**整个仓库统一为 Apache License 2.0**：
+
+- `LICENSE` 换成 Apache 2.0 官方全文（11,358 字节，从 apache.org 直接取的原文）；
+- `package.json` 的 `license` 字段同步改成 `Apache-2.0`；
+- `NOTICE` 不再区分两套协议，改为按 Apache 2.0 第 4(b)(c)(d) 条履行**署名与改动说明**；
+- 删掉 `LICENSES/Apache-2.0.txt`（和 `LICENSE` 重复了）。
+
+为什么选 Apache 2.0 而不是继续 MIT：移植那两处本来就是 Apache 2.0，改完之后整个仓库只有
+一份协议；而 Apache 2.0 比 MIT 多一条**显式专利授权**，对使用者更有利，代价只是分发时
+要附 `NOTICE`（本来就有）。
+
+**注意**：1.13.0 那一版已经按 MIT 授权发布出去了（commit `6f3462e`），那份**收不回来**；
+从 1.13.1 起的新版本才是 Apache 2.0。
+
 ## 1.13.0 — 2026-12-01
 
 ### 全量缺陷清理：71 条产品缺陷 + 12 条空断言，820 → 1479 条断言

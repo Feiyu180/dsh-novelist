@@ -1,8 +1,8 @@
 {
   "name": "dsh-novelist",
-  "version": "1.13.0",
+  "version": "1.13.1",
   "private": true,
-  "license": "MIT",
+  "license": "Apache-2.0",
   "description": "长篇小说工坊：把百万字长篇变成可执行的项目（设定集、卷章卡、上下文包、落盘、体检、导出）",
   "type": "module",
   "main": "lib/index.js",

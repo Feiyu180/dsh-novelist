@@ -11,12 +11,11 @@ Copyright 2026
     Licensed under the Apache License, Version 2.0
     http://www.apache.org/licenses/LICENSE-2.0
 
-    该许可证的完整副本随仓库附带：`LICENSES/Apache-2.0.txt`
+    该许可证的完整副本就是本仓库根目录的 `LICENSE`（本仓库整体采用 Apache License 2.0）。
 
-**授权范围**：只有下面「移植了哪些」里点名的那些部分（`lib/hook.js` 的判定逻辑与判定顺序、
-`lib/text.js` 的三处口径）按 Apache License 2.0 使用。仓库其余部分是独立的原创实现，
-按根目录 `LICENSE`（MIT）授权。两份许可证不冲突：Apache 2.0 允许其衍生物并入采用其他
-许可证的项目，条件是保留上游的版权声明、许可证副本，并注明改动（见下方各条）。
+**这份 NOTICE 的作用**：按 Apache License 2.0 第 4(b)(c)(d) 条，凡是沿用上游代码的部分，
+都要保留归属声明、并**注明改动**。下面「移植了哪些、改了什么」就是这份改动记录——
+它不是为了区分许可证（整个仓库现在只有一份），而是履行署名与可追溯的义务。
 
 ## 移植了哪些、改了什么
 

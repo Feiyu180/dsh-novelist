@@ -1,6 +1,6 @@
 # 小说工坊 / Novel workshop
 
-> 版本：1.13.0（更新记录见 [CHANGELOG.md](CHANGELOG.md)）
+> 版本：1.13.1（更新记录见 [CHANGELOG.md](CHANGELOG.md)）· 许可证：Apache-2.0（见 [LICENSE](LICENSE) 与 [NOTICE](NOTICE)）
 
 让 agent 真的能把一部长篇写下去：不是"续写一段"，而是**立项、排卡、装配上下文、落盘、体检、导出**这一整套循环。
 
