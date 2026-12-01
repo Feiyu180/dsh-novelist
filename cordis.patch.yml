@@ -1,0 +1,16 @@
+# dsh-novelist 的 bundle 层 patch：本包装进 profile 后自动挂上。
+#
+# id 必须与 lib/index.js 的 `export const name` 完全一致（novelist）。
+# 想换书库位置就在 profile 的 cordis.patch.yml 里按这个 id 覆盖 config：
+#
+#   - id: novelist
+#     config:
+#       root: 'D:\写作\长篇'
+#       chapterWords: 2400   # 单章目标；低于 2000 会被抬到 2000
+#
+# 注意：单章 2000 字是硬下限，写死在 lib/store.js 的 MIN_CHAPTER_WORDS，
+# 不提供配置入口。chapterWords 只能往上调，不能往下调。
+- insert:
+    - id: novelist
+      name: dsh-novelist
+      config: {}

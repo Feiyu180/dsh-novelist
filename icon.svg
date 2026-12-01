@@ -1,0 +1,10 @@
+<svg width="36" height="36" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Novel workshop">
+  <title>Novel workshop</title>
+  <!-- 书：封面在下，书页在上，中缝用一条浅色线分开 -->
+  <path d="M4.4 12.6c4.6-1.9 9.3-1.6 13.6 1.2 4.3-2.8 9-3.1 13.6-1.2v15.9c-4.6-1.9-9.3-1.6-13.6 1.2-4.3-2.8-9-3.1-13.6-1.2V12.6Z" fill="#8a6a43"/>
+  <path d="M6.6 13.9c3.7-1.4 7.5-1.1 11.4 1.4 3.9-2.5 7.7-2.8 11.4-1.4v13.6c-3.7-1.4-7.5-1.1-11.4 1.4-3.9-2.5-7.7-2.8-11.4-1.4V13.9Z" fill="#f6efe0"/>
+  <path d="M18 15.5v13.6" stroke="#cbb99a" stroke-width="1.2" stroke-linecap="round"/>
+  <!-- 笔尖：从书脊上方刺出一枚墨尖，读成"写" -->
+  <path d="M18 3.2 21.6 11.8 18 15.4 14.4 11.8 18 3.2Z" fill="#2f6fd0"/>
+  <path d="M18 8.6v4.6" stroke="#f6efe0" stroke-width="1.2" stroke-linecap="round"/>
+</svg>

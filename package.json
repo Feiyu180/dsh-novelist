@@ -1,0 +1,52 @@
+{
+  "name": "dsh-novelist",
+  "version": "1.13.0",
+  "private": true,
+  "license": "MIT",
+  "description": "长篇小说工坊：把百万字长篇变成可执行的项目（设定集、卷章卡、上下文包、落盘、体检、导出）",
+  "type": "module",
+  "main": "lib/index.js",
+  "exports": {
+    ".": "./lib/index.js",
+    "./client": "./lib/client.js",
+    "./package.json": "./package.json",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "lib",
+    "locale/*.json",
+    "icon.svg",
+    "cordis.patch.yml",
+    "README.md",
+    "CHANGELOG.md",
+    "NOTICE"
+  ],
+  "keywords": [
+    "dsh-plugin",
+    "novel",
+    "long-form",
+    "writing",
+    "novelist"
+  ],
+  "engines": {
+    "node": ">=20",
+    "dsh": "^0.2.2-rc.5"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": false,
+      "inject": []
+    }
+  },
+  "scripts": {
+    "build": "node build.mjs",
+    "check": "node build.mjs --check && node tools/smoke.mjs",
+    "smoke": "node tools/smoke.mjs",
+    "verify": "node tools/run-all.mjs"
+  }
+}

@@ -1,0 +1,11 @@
+# 这个仓库里的源文件一律按 LF 存、按 LF 取。
+#
+# 为什么写死：Windows 上 git 默认 core.autocrlf=true，会在 checkout 时把 LF 转成 CRLF。
+# 这个项目的所有文件上传前就是 LF（build.mjs 的 --check 逐字节比对 client.js，
+# 行尾一变就红），CRLF 会让"改了一行"变成"整个文件都变了"，diff 就没法看了。
+* text=auto eol=lf
+
+# 二进制
+*.tgz binary
+*.png binary
+*.ico binary

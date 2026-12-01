@@ -1,0 +1,46 @@
+小说工坊（dsh-novelist）
+Copyright 2026
+
+---
+
+本项目的部分代码移植自 dsh-novel-forge，按 Apache License 2.0 使用：
+
+    dsh-novel-forge
+    Copyright 2026 huangziyuan-general
+    Project home: https://github.com/huangziyuan-general/dsh-novel-forge
+    Licensed under the Apache License, Version 2.0
+    http://www.apache.org/licenses/LICENSE-2.0
+
+## 移植了哪些、改了什么
+
+### lib/hook.js —— 章末钩子检测
+
+- 来源：`dsh-novel-forge/lib/hook.js`（v1.10.0）
+- 保留：全部判定正则与判定顺序，包括每一处"取窄"的排除清单（如宣告型排除
+  菜/饭/汤/水/茶/酒/信/货/钱/风/雨/雪/天/灯 + 来了/到了）。
+- 修改：
+  - **新增第十一类 `dialogue`（落在台词）**：末段不超过 40 字、以 `」』”` 收、且引号里带句读。
+    这一条不是移植来的——上游十种判的都是叙述层形态，而中文长篇最常用的断章动作是
+    "把最后一句交给人物"（实测《某长篇》ch3 的揭底句、《某长篇》ch3 的「别让我记住您。」），
+    按十种形态全被判成平叙。插在问句之后、省略之前。
+  - 导出名调整（`HOOK_KINDS`、`lastSentence`、`isExclaimFormula` 为本项目新增导出）；
+  - 注释按本项目口吻重写，**上游十种的判定逻辑未改动**；
+  - `lastSentence` 改为保留句末标点（上游在注释里说明过纯感叹收尾的判定，
+    但本项目需要单独暴露"短宣言＋叹号"这一条，所以另写了一个函数）；
+  - 新增 `isAphorismEnding`（思路与正则移植自上游 `lib/noai-cross.js`）与
+    `trailerEnding`（移植自上游 `lib/noai.js` 的 `scanNoaiPhrases` 第 ④ 条）。
+
+### lib/text.js —— 两个判据的思路
+
+- `maskWhitelist`（文风白名单等长掩码）：移植自上游 `lib/style-whitelist.js` 的思路。
+  实现按本项目口径重写；占位字改用生僻汉字而非 `\u0000`，因为本项目的字数口径是
+  "汉字 + 西文词"，用 `\u0000` 会让分母漂移。
+- `oneSentenceProfile`（一句一段占比）：口径与阈值（0.45）取自上游 `lib/noai.js`
+  的 `oneSentenceParagraphProfile`，正则按本项目重写。
+- `clauseHits`（子句起点匹配）：移植自上游 `lib/voice.js` 的 `clauseHits` 思路。
+
+### 未移植的部分
+
+`lib/flaws.js`、`lib/audit.js` 等文件中都写明了未采纳哪些判据以及**在本项目语料上的
+实测理由**（句长/段长变异系数、重复 bigram 率、"的"密度、断章公式加权分等）。
+这些结论来自本项目自己的对照测量，不是对上游实现质量的评价。
